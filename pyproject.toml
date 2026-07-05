@@ -1,0 +1,129 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "oppidum"
+version = "0.1.0"
+description = "Knowledge Management Platform for Competitive Examination Preparation"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { file = "LICENSE" }
+
+authors = [
+    { name = "Antonio Rivas" }
+]
+
+keywords = [
+    "knowledge-management",
+    "competitive-examinations",
+    "oposiciones",
+    "python",
+    "ai",
+    "rag",
+]
+
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Education",
+    "License :: OSI Approved :: Apache Software License",
+    "Natural Language :: English",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Typing :: Typed",
+]
+
+dependencies = [
+    "typer>=0.16.0",
+    "rich>=14.0.0",
+    "pydantic>=2.11",
+    "pydantic-settings>=2.10",
+    "structlog>=25.4",
+]
+
+[project.optional-dependencies]
+
+dev = [
+    "ipython",
+    "mkdocs-material",
+    "mkdocs",
+    "mypy",
+    "pre-commit",
+    "pytest",
+    "pytest-cov",
+    "ruff",
+]
+
+[project.scripts]
+oppidum = "oppidum.cli.app:app"
+
+[project.urls]
+Homepage = "https://github.com/antrosivas/oppidum"
+Repository = "https://github.com/antrosivas/oppidum"
+Issues = "https://github.com/antrosivas/oppidum/issues"
+Documentation = "https://github.com/antrosivas/oppidum"
+
+###############################################################################
+# Hatch
+###############################################################################
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/oppidum"]
+
+###############################################################################
+# Ruff
+###############################################################################
+
+[tool.ruff]
+target-version = "py312"
+line-length = 88
+
+[tool.ruff.lint]
+select = [
+    "E",
+    "F",
+    "I",
+    "UP",
+    "B",
+    "SIM",
+]
+
+###############################################################################
+# MyPy
+###############################################################################
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unused_configs = true
+pretty = true
+
+###############################################################################
+# Pytest
+###############################################################################
+
+[tool.pytest.ini_options]
+testpaths = [
+    "tests",
+]
+
+addopts = [
+    "--strict-markers",
+    "--cov=oppidum",
+    "--cov-report=term-missing",
+]
+
+###############################################################################
+# Coverage
+###############################################################################
+
+[tool.coverage.run]
+source = [
+    "src/oppidum",
+]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
